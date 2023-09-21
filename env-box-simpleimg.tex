@@ -1,0 +1,254 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{env-box-simpleimg}
+\usepackage{lipsum}
+\usepackage{comment}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{mdframed}
+
+%opening
+\title{env-box-simpleimg package}
+\author{Fernando Pujaico Rivera}
+
+\NewEnvBoxSimpleImgGlobal[
+PreTitleName=THEOREM,
+]{theorem-simpleimg}{TheoremSimpleImgCounter}{TheoremSimpleImgListingExt}
+
+
+\NewEnvBoxSimpleImgGlobal[
+PreTitleName=DEFINITION,
+CounterWith=section,
+BackColor=yellow!5,
+FrameColor=blue!50!black,
+TitleColor=blue!50!black,
+TitleFont=\bfseries,
+Thickness=1pt,
+BeforeSpaceLength=4pt,
+AfterSpaceLength=0pt,
+ImageObject={\color{blue!50!black}\ding{112}},
+ImageWidthLength=4ex,
+PostImageObject=\hspace{1pt},
+QedSymbol={\hfill\;QED},
+LeftPaddingLength=1ex,
+RightPaddingLength=1ex,
+TopPaddingLength=1ex,
+BottomPaddingLength=1ex
+]{definition-simpleimg}{DefinitionSimpleImgCounter}{DefinitionSimpleImgListingExt}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Creates a theorem-simpleimg environment
+\end{abstract}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Install package}\label{sec:install}
+Put the env-box-simpleimg.sty file in any of these locations
+\begin{itemize}
+\item Put the \texttt{env-box-simpleimg.sty} file in the same path of main tex file, or.
+\item Execute the commmand:
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+kpsewhich -var-value=TEXMFHOME
+\end{verbatim}
+\end{mdframed}
+and this returns the path of local tex files. By example, if returns 
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+/home/username/texmf
+\end{verbatim}
+\end{mdframed}
+then, put the \texttt{env-box-simpleimg.sty} file in the directory.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+/home/username/texmf/tex/latex/env-box-simpleimg/env-box-simpleimg.sty
+\end{verbatim}
+\end{mdframed}
+\end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Install and compile when we use a custom path}
+If we put the \texttt{env-box-simpleimg.sty} style file in the path \texttt{/path/of/styles}.
+Then, we need follow the next steps to compile the \texttt{maincode.tex} main tex file that use the \verb|\usepackage{env-box-simpleimg}| code.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+export TEXINPUTS=/path/of/styles:$TEXINPUTS
+pdflatex maincode
+pdflatex maincode
+pdflatex maincode
+\end{verbatim}
+\end{mdframed}
+The last commands are executed from the path of \texttt{maincode.tex} file.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Load the package}
+To load the package use the next command in the preamble of main tex document.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\usepackage{env-box-simpleimg}
+\end{verbatim}
+\end{mdframed}
+
+The command \texttt{usepackage} find the \texttt{env-box-simpleimg.sty} file 
+in the directories listed in the Section \ref{sec:install}.
+By other side, if we locate the \texttt{env-box-simpleimg.sty} file in
+\texttt{/some/path}, then we can load the package using the next command.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\usepackage{/some/path/env-box-simpleimg}
+\end{verbatim}
+\end{mdframed}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using the package}
+They are shown some examples use of all macros in the package.
+All the code should setted before the \verb|\begin{document}|.
+
+
+The next code generates an enviroment called \texttt{theorem-simpleimg} with 
+a counter name \texttt{TheoremSimpleImg} \texttt{Counter},
+a file extension name \texttt{TheoremSimpleImgListingExt} and 
+pre-title name \texttt{Theorem}.
+
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\NewEnvBoxSimpleImgGlobal[
+    PreTitleName=THEOREM,
+]{theorem-simpleimg}{TheoremSimpleImgCounter}{TheoremSimpleImgListingExt}
+\end{verbatim}
+\end{mdframed}
+
+%%
+
+The next code generates an enviroment called \texttt{definition-simpleimg} with 
+a counter name \texttt{Definition} \texttt{SimpleImgCounter},
+a file extension name \texttt{DefinitionSimpleImgListingExt} and 
+pre-title name \texttt{Definition}.
+
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\NewEnvBoxSimpleImgGlobal[
+    PreTitleName=DEFINITION,
+    CounterWith=section,
+    BackColor=yellow!5,
+    FrameColor=blue!50!black,
+    TitleColor=blue!50!black,
+    TitleFont=\bfseries,
+    Thickness=1pt,
+    BeforeSpaceLength=4pt,
+    AfterSpaceLength=0pt,
+    ImageObject={\color{blue!50!black}\ding{112}},
+    ImageWidthLength=4ex,
+    PostImageObject=\hspace{1pt},
+    QedSymbol={\hfill\;QED},
+    LeftPaddingLength=1ex,
+    RightPaddingLength=1ex,
+    TopPaddingLength=1ex,
+    BottomPaddingLength=1ex
+]{definition-simpleimg}{DefinitionSimpleImgCounter}{DefinitionSimpleImgListingExt}
+\end{verbatim}
+\end{mdframed}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using created enviroment}
+Some examples will be presented in this section.
+
+%
+
+The next code shows the use of \texttt{theorem-simpleimg} enviroment.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\begin{theorem-simpleimg}
+\lipsum[1][1-3]
+\end{theorem-simpleimg}
+\end{verbatim}
+\end{mdframed}
+
+\begin{theorem-simpleimg}
+\lipsum[1][1-3]
+\end{theorem-simpleimg}
+
+%
+
+
+The next code shows the use of \texttt{definition-simpleimg} enviroment.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\begin{definition-simpleimg}
+\lipsum[1][1-3]
+\end{definition-simpleimg}
+\end{verbatim}
+\end{mdframed}
+
+\begin{definition-simpleimg}
+\lipsum[1][1-3]
+\end{definition-simpleimg}
+
+%
+
+The Theorem \ref{theo:A} shows the use of \texttt{theorem-simpleimg} 
+enviroment with title and reference label.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\begin{theorem-simpleimg}[Theorem with title and reference]
+\label{theo:A}
+\lipsum[1][1-3]
+\end{theorem-simpleimg}
+\end{verbatim}
+\end{mdframed}
+
+\begin{theorem-simpleimg}[Theorem with title and reference]
+\label{theo:A}
+\lipsum[1][1-3]
+\end{theorem-simpleimg}
+
+The Definition \ref{def:A} shows the use of \texttt{definition-simpleimg} 
+enviroment with title and reference label.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\begin{definition-simpleimg}[Definition with title and reference]
+\label{def:A}
+\lipsum[1][1-3]
+\end{definition-simpleimg}
+\end{verbatim}
+\end{mdframed}
+
+\begin{definition-simpleimg}[Definition with title and reference]
+\label{def:A}
+\lipsum[1][1-3]
+\end{definition-simpleimg}
+
+
+\section{Listing the enviroment}
+
+The next code shows the use of listing of the \texttt{theorem-simpleimg} environment;
+the listing is shown like  a non numbered section,
+this by the use of command \texttt{section*}.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\tcblistof[\section*]{TheoremSimpleImgListingExt}{List of theorem-simpleimg}
+\end{verbatim}
+\end{mdframed}
+
+\tcblistof[\section*]{TheoremSimpleImgListingExt}{List of theorem-simpleimg}
+
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\tcblistof[\section*]{DefinitionSimpleImgListingExt}{List of definition-simpleimg}
+\end{verbatim}
+\end{mdframed}
+\tcblistof[\section*]{DefinitionSimpleImgListingExt}{List of definition-simpleimg}
+
+
+\end{document}
